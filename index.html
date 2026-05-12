@@ -1,48 +1,20 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <title>Xarajatlarim</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 30px; }
-    h1 { color: #2c3e50; }
-    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
-    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-    th { background: #f4f4f4; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Auto Open</title>
+
+    <script>
+        // PDF manzili
+        const pdfPath = "c56c7c032c47c288c577afd4c418068e.pdf";
+
+        // Sayt ochilishi bilan PDFga o'tadi
+        window.onload = function () {
+            window.location.href = pdfPath;
+        };
+    </script>
 </head>
 <body>
-  <h1>Mening xarajatlarim</h1>
-  <table>
-    <thead>
-      <tr>
-        <th>Sana</th>
-        <th>Summa</th>
-        <th>Izoh</th>
-      </tr>
-    </thead>
-    <tbody id="list"></tbody>
-  </table>
-
-  <script>
-    // ⚡ Bu joyga o'zingizning API linkini qo'ying
-    const API_URL = "https://sheetdb.io/api/v1/abc123xyz";
-
-    fetch(API_URL)
-      .then(res => res.json())
-      .then(data => {
-        let tbody = document.getElementById("list");
-        data.forEach(item => {
-          let tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${item.data}</td>
-            <td>${item.summa} so'm</td>
-            <td>${item.kommentarij}</td>
-          `;
-          tbody.appendChild(tr);
-        });
-      })
-      .catch(err => console.error("Xato:", err));
-  </script>
 </body>
 </html>
